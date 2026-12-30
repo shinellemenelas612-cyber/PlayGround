@@ -1,0 +1,22 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Cursed Clash</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="styles.css"></head>
+<body><canvas id="game"></canvas>
+<div id="fx"></div>
+<div id="menu" class="overlay">
+  <div class="logo"><span>CURSED</span><b>CLASH</b></div><div class="sub">JUJUTSU ARENA</div>
+  <div class="pick-title">SELECT YOUR SORCERER</div>
+  <div class="fighters">
+    <button class="fighter active" data-id="0"><canvas class="portrait" data-p="0"></canvas><strong>Yuji</strong><small>BLACK FLASH</small></button>
+    <button class="fighter" data-id="1"><canvas class="portrait" data-p="1"></canvas><strong>Nobara</strong><small>STRAW DOLL</small></button>
+    <button class="fighter" data-id="2"><canvas class="portrait" data-p="2"></canvas><strong>Satoru</strong><small>VOID</small></button>
+  </div>
+  <button id="start" class="start">ENTER THE ARENA</button>
+  <div class="controls">A/D Move · W Jump · J Strike · K Blast · L Special</div>
+</div>
+<div id="hud" class="hidden">
+  <div class="bar left"><div class="name">YUJI</div><div class="health"><i id="pHealth"></i></div><div class="meter"><i id="pMeter"></i></div></div>
+  <div id="timer">60</div>
+  <div class="bar right"><div class="name">CURSE</div><div class="health"><i id="eHealth"></i></div><div class="meter"><i id="eMeter"></i></div></div>
+</div>
+<div id="announce"></div><div id="touch"><button data-key="left">◀</button><button data-key="right">▶</button><button data-key="jump">▲</button><button data-key="strike">J</button><button data-key="blast">K</button><button data-key="special">L</button></div>
+<script src="game.js"></script></body></html>

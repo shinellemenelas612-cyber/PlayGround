@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#080b15">
+  <title>ZENITH CLASH — Saiyan Arena</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="game-shell">
+    <div id="world"></div>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Zenith Clash home"><span class="brand-mark">Z</span><span>ZENITH<span class="brand-dim"> / CLASH</span><small>LIMIT BREAK ARENA</small></span></a>
+      <div class="top-actions"><span class="live-dot">LIVE MATCH</span><button id="mods-open" class="icon-btn" aria-label="Open mods">✦ <span>MODS</span></button><button id="pause-btn" class="icon-btn" aria-label="Pause game">Ⅱ <span>PAUSE</span></button></div>
+    </header>
+    <section class="hud" aria-label="Battle status">
+      <div class="fighter-card player-card"><div class="fighter-name"><span>01</span><b>VEGA</b><em>ASCENDED</em></div><div class="health-track"><i id="player-health"></i></div><div class="ki-track"><i id="player-ki"></i></div><div class="meter-label"><span>VITALITY</span><span>KI RESERVE</span></div></div>
+      <div class="round-readout"><span>ROUND</span><strong id="round-number">01</strong><div class="versus">VS</div><small id="timer">99:00</small></div>
+      <div class="fighter-card enemy-card"><div class="fighter-name"><em>RIVAL</em><b id="enemy-name">KARON</b><span>02</span></div><div class="health-track"><i id="enemy-health"></i></div><div class="ki-track"><i id="enemy-ki"></i></div><div class="meter-label"><span>VITALITY</span><span>KI RESERVE</span></div></div>
+    </section>
+    <div class="arena-caption"><span class="caption-line"></span><span id="arena-name">CRYSTAL BADLANDS</span><small>SECTOR 07 · EARTH</small></div>
+    <div class="combo-toast" id="combo-toast"><strong>2</strong><span>HIT COMBO</span></div>
+    <div class="center-message" id="center-message"><span>READY?</span><strong>FIGHT!</strong></div>
+    <footer class="bottom-bar"><div class="move-hint"><kbd>W A S D</kbd><span>MOVE</span><kbd>SHIFT</kbd><span>DASH</span><kbd>SPACE</kbd><span>GUARD</span></div><div class="fight-controls"><button class="action-btn" data-action="strike"><span class="action-key">J</span><span class="action-icon">✦</span><span>STRIKE</span></button><button class="action-btn" data-action="heavy"><span class="action-key">K</span><span class="action-icon">◈</span><span>HEAVY</span></button><button class="action-btn blast" data-action="blast"><span class="action-key">L</span><span class="action-icon">◉</span><span>KI BLAST</span></button><button class="action-btn transform" data-action="transform"><span class="action-key">U</span><span class="action-icon">ϟ</span><span>AWAKEN</span></button></div><div class="camera-hint"><span class="orbit-dot"></span>FREE CAMERA <small>DRAG TO ORBIT</small></div></footer>
+    <div class="mobile-controls"><div class="d-pad"><button data-move="up">▲</button><div><button data-move="left">◀</button><button data-move="down">▼</button><button data-move="right">▶</button></div></div><div class="mobile-actions"><button data-action="strike">J</button><button data-action="heavy">K</button><button data-action="blast">●</button><button data-action="transform">ϟ</button></div></div>
+    <button id="flip-btn" class="flip-btn" title="Rotate the whole display 180 degrees">↻ <span>FLIP VIEW</span></button>
+    <div id="mod-panel" class="modal-backdrop hidden"><section class="mod-panel"><button class="close-btn" id="mods-close">×</button><span class="eyebrow">SANDBOX CONFIGURATION</span><h2>MOD <i>LAB</i></h2><p class="panel-intro">Rewrite the rules of the arena. Your custom match, your legend.</p><div class="mod-grid"><label>ARENA<select id="arena-select"><option value="crystal">Crystal Badlands</option><option value="volcanic">Ashen Caldera</option><option value="night">Moonlit Expanse</option></select></label><label>RIVAL<select id="rival-select"><option value="karon">Karon · Balanced</option><option value="brute">Brutus · Heavy hitter</option><option value="wraith">Wraith · Speedster</option></select></label><label>GRAVITY<span class="range-line"><input id="gravity-range" type="range" min="35" max="160" value="100"><b id="gravity-value">1.0×</b></span></label><label>RIVAL POWER<span class="range-line"><input id="difficulty-range" type="range" min="50" max="150" value="90"><b id="difficulty-value">90%</b></span></label></div><div class="toggle-list"><label><span><b>INVERT MOVEMENT</b><small>Swap directional controls</small></span><input id="invert-toggle" type="checkbox"><i></i></label><label><span><b>UPSIDE-DOWN MODE</b><small>Rotate screen & controls 180°</small></span><input id="upside-toggle" type="checkbox"><i></i></label><label><span><b>SHOW DAMAGE NUMBERS</b><small>Floating combat readouts</small></span><input id="damage-toggle" type="checkbox" checked><i></i></label></div><button id="apply-mods" class="apply-btn">DEPLOY MODS <span>↗</span></button></section></div>
+    <div id="pause-panel" class="modal-backdrop hidden"><section class="pause-panel"><span class="eyebrow">MATCH PAUSED</span><h2>TAKE A <i>BREATHER</i></h2><button id="resume-btn" class="apply-btn">RETURN TO BATTLE <span>↗</span></button><button id="restart-btn" class="text-btn">RESTART MATCH</button></section></div>
+    <div class="toast" id="toast"></div>
+    <div class="orientation-note" id="orientation-note">TURN YOUR DEVICE FOR A WIDER ARENA</div>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#080b15" />
+  <title>ZENITH — Warrior Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene" aria-label="3D fighting arena"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Zenith home"><span class="brand-mark">Z</span><span class="brand-copy">ZENITH<small>WARRIOR ARENA</small></span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="battle">Battle</button><button class="nav-item" data-view="fighters">Fighters</button><button class="nav-item" data-view="shop">Warrior shop</button><button class="nav-item" data-view="studio">Mod studio <span class="new-tag">NEW</span></button>
+      </nav>
+      <div class="wallet"><span class="coin-icon">◈</span><span id="coin-count">2,400</span><button id="earn-coins" class="plus-button" title="Earn coins">+</button></div>
+      <button class="mobile-menu" id="mobile-menu" aria-label="Open menu">☰</button>
+    </header>
+    <main>
+      <section class="battle-hud" id="battle-hud">
+        <div class="fighter-hud player-hud">
+          <div class="fighter-name-line"><span class="player-label">P1 · PLAYER</span><span class="form-label" id="player-form">BASE FORM</span></div>
+          <div class="fighter-name" id="player-name">SON GOKU</div>
+          <div class="health-track"><span id="player-health" class="health-fill"></span></div>
+          <div class="meter-row"><span>VITALITY</span><div class="ki-track"><i id="player-ki"></i></div><b id="player-ki-value">100</b></div>
+        </div>
+        <div class="round-mark"><span>ZENITH</span><b>VS</b><span>RANKED · 01</span></div>
+        <div class="fighter-hud rival-hud">
+          <div class="fighter-name-line"><span class="form-label" id="rival-form">BASE FORM</span><span class="player-label">CPU · RIVAL</span></div>
+          <div class="fighter-name" id="rival-name">VEGETA</div>
+          <div class="health-track"><span id="rival-health" class="health-fill"></span></div>
+          <div class="meter-row"><b id="rival-ki-value">100</b><div class="ki-track"><i id="rival-ki"></i></div><span>VITALITY</span></div>
+        </div>
+      </section>
+      <section class="side-panel" id="battle-panel">
+        <div class="eyebrow"><span class="live-dot"></span> LIVE MATCH <span class="eyebrow-line"></span> ARENA 01</div>
+        <h1>BREAK<br /><em>YOUR LIMIT.</em></h1>
+        <p class="intro">The next evolution is yours to command. Enter the arena and awaken your power.</p>
+        <div class="matchup-card">
+          <div class="matchup-art player-sigil">悟</div><div class="matchup-vs">VS</div><div class="matchup-art rival-sigil">王</div>
+          <div class="matchup-meta"><div><small>YOUR WARRIOR</small><b id="selected-player">SON GOKU</b></div><span class="match-divider"></span><div><small>CHALLENGER</small><b id="selected-rival">VEGETA</b></div></div>
+        </div>
+        <div class="battle-buttons"><button class="primary-button" id="start-battle"><span>ENTER THE ARENA</span><b>↗</b></button><button class="shuffle-button" id="shuffle-rival" title="Choose a rival">↻</button></div>
+        <div class="quick-stats"><div><span class="stat-icon">✦</span><b id="win-count">0</b><small>VICTORIES</small></div><div><span class="stat-icon">◉</span><b id="form-count">4</b><small>FORMS OWNED</small></div><div><span class="stat-icon">⌁</span><b>∞</b><small>YOUR LEGACY</small></div></div>
+        <div class="tip-card"><span>✧</span><p><b>FIGHTER TIP</b><br />Build Ki with <kbd>Q</kbd>. Transform with <kbd>E</kbd>. The tide can turn in a heartbeat.</p></div>
+      </section>
+      <section class="battle-controls" id="battle-controls"><div><kbd>W A S D</kbd><span>MOVE</span></div><div><kbd>J</kbd><span>STRIKE</span></div><div><kbd>K</kbd><span>KI BLAST</span></div><div><kbd>L</kbd><span>ULTIMATE</span></div><div><kbd>E</kbd><span>TRANSFORM</span></div><button id="pause-battle">Ⅱ &nbsp; PAUSE</button></section>
+      <div class="arena-caption"><span class="caption-mark">◈</span><span>PLANET NAMEK</span><i></i><span>SECTOR 07</span><i></i><span id="arena-status">READY FOR COMBAT</span></div>
+      <div class="toast" id="toast" role="status"></div>
+      <section class="view-panel hidden" id="view-panel" aria-live="polite"></section>
+      <div class="mobile-controls" id="mobile-controls"><div class="dpad"><button data-move="up">▲</button><button data-move="left">◀</button><button data-move="down">▼</button><button data-move="right">▶</button></div><div class="touch-actions"><button data-action="strike">HIT</button><button data-action="blast">KI</button><button data-action="ultimate">ULT</button><button data-action="transform">FORM</button></div></div>
+    </main>
+    <footer class="footer"><span>© ZENITH ARENA · FAN-MADE FIGHTING EXPERIENCE</span><span>BUILT FOR THE BOLD <b>✦</b></span></footer>
+  </div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
